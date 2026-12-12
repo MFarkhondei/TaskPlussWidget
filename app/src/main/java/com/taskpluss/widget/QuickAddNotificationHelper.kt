@@ -26,6 +26,7 @@ object QuickAddNotificationHelper {
     private const val REQ_ADD_TASK = 4211
     private const val REQ_PREVIOUS_PAGE = 4212
     private const val REQ_NEXT_PAGE = 4213
+    private const val REQ_ADD_NOTE = 4214
     private const val REQ_EDIT_TASK_BASE = 50_000
     private const val TASKS_PER_PAGE = 6
     private const val PAGE_PREFS = "quick_add_notification"
@@ -109,7 +110,23 @@ object QuickAddNotificationHelper {
             .setShowWhen(false)
             .setNumber(0)
             .setContentIntent(addTaskPendingIntent)
-            .addAction(R.drawable.ic_add, "افزودن تسک جدید", addTaskPendingIntent)
+
+        val noteIntent = PendingIntent.getActivity(
+            context,
+            REQ_ADD_NOTE,
+            Intent(context, AddNoteActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val taskAction = NotificationCompat.Action(R.drawable.ic_add, "افزودن تسک", addTaskPendingIntent)
+        val noteAction = NotificationCompat.Action(R.drawable.ic_add, "افزودن یادداشت", noteIntent)
+        // Android lays out notification actions from start to end.
+        if (context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
+            builder.addAction(taskAction).addAction(noteAction)
+        } else {
+            builder.addAction(noteAction).addAction(taskAction)
+        }
 
         if (todayTasks.isEmpty()) {
             builder.setStyle(

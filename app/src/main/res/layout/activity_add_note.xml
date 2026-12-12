@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0F1A"
+    android:fillViewport="true"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="عنوان"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:fontFamily="@font/vazirmatn"
+            android:paddingBottom="2dp" />
+
+        <EditText
+            android:id="@+id/note_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="عنوان یادداشت…"
+            android:maxLength="250"
+            android:minLines="1"
+            android:maxLines="2"
+            android:gravity="top|start"
+            android:inputType="textMultiLine|textCapSentences"
+            android:textColor="#F8FAFC"
+            android:textColorHint="#64748B"
+            android:fontFamily="@font/vazirmatn"
+            android:background="@drawable/bg_section"
+            android:padding="10dp"
+            android:layout_marginBottom="8dp"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="گروه"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:fontFamily="@font/vazirmatn"
+            android:paddingBottom="2dp" />
+
+        <Spinner
+            android:id="@+id/note_group"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_section"
+            android:padding="4dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="متن یادداشت"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:fontFamily="@font/vazirmatn"
+            android:paddingBottom="2dp" />
+
+        <EditText
+            android:id="@+id/note_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="یادداشت…"
+            android:maxLength="20000"
+            android:minLines="5"
+            android:maxLines="12"
+            android:gravity="top|start"
+            android:inputType="textMultiLine|textCapSentences"
+            android:textColor="#F8FAFC"
+            android:textColorHint="#64748B"
+            android:fontFamily="@font/vazirmatn"
+            android:background="@drawable/bg_section"
+            android:padding="10dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/save_note"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="ذخیره یادداشت"
+            android:textColor="#0A0F1A"
+            android:textSize="14sp"
+            android:fontFamily="@font/vazirmatn"
+            android:backgroundTint="#F5C542"
+            android:layout_marginBottom="6dp" />
+
+        <Button
+            android:id="@+id/close_note"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="بستن"
+            android:textColor="#F8FAFC"
+            android:textSize="13sp"
+            android:fontFamily="@font/vazirmatn"
+            android:backgroundTint="#1A2438"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/note_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="12sp"
+            android:textColor="#94A3B8"
+            android:fontFamily="@font/vazirmatn" />
+    </LinearLayout>
+</ScrollView>

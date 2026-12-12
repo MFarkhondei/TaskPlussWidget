@@ -429,6 +429,34 @@ object ApiClient {
         }
     }
 
+    fun noteOperation(baseUrl: String, token: String, action: String, data: JSONObject): JSONObject {
+        val payload = JSONObject()
+            .put("fn", "noteOperation")
+            .put("args", JSONArray().put(token).put(action).put(data))
+        val connection = (URL(normalizeUrl(baseUrl)).openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = TIMEOUT
+            readTimeout = TIMEOUT
+            doOutput = true
+            instanceFollowRedirects = false
+            setRequestProperty("Content-Type", "text/plain;charset=utf-8")
+        }
+        try {
+            connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
+            return when (val code = connection.responseCode) {
+                in 200..299 -> parseJson(connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() })
+                // Apps Script ContentService redirects to the generated response. Fetch it with GET.
+                302, 303 -> {
+                    val location = connection.getHeaderField("Location") ?: error("پاسخ سرور نامعتبر است")
+                    parseJson(getText(URL(connection.url, location).toString()))
+                }
+                else -> error("HTTP $code")
+            }
+        } finally {
+            connection.disconnect()
+        }
+    }
+
     fun updateTaskFull(baseUrl: String, token: String, task: TaskItem): Result {
         return try {
             val taskJson = JSONObject().apply {

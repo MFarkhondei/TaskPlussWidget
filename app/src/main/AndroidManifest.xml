@@ -39,6 +39,14 @@
             android:taskAffinity="" />
 
         <activity
+            android:name=".AddNoteActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".AddTaskActivity"
             android:exported="false"
             android:theme="@style/Theme.TaskPlussWidget"
