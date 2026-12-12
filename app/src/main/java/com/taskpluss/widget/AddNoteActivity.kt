@@ -35,7 +35,6 @@ class AddNoteActivity : AppCompatActivity() {
         val status = findViewById<TextView>(R.id.note_status)
 
         createdNoteId = savedInstanceState?.getString("createdNoteId")
-        val baseUrl = Prefs.webappUrl(this)
         val token = Prefs.token(this)
         close.setOnClickListener { finish() }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -44,14 +43,14 @@ class AddNoteActivity : AppCompatActivity() {
             }
         })
 
-        if (baseUrl.isBlank() || token.isBlank()) {
+        if (token.isBlank()) {
             status.text = "ابتدا از تنظیمات وارد شوید"
             save.isEnabled = false
             return
         }
 
         fun noteRequest(action: String, data: JSONObject = JSONObject()): JSONObject {
-            val response = ApiClient.noteOperation(baseUrl, token, action, data)
+            val response = ApiClient.noteOperation(token, action, data)
             check(response.optBoolean("success")) {
                 response.optString("message").ifBlank { "عملیات یادداشت انجام نشد" }
             }

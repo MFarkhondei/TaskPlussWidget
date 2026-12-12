@@ -24,27 +24,6 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="آدرس Web App"
-            android:textColor="#94A3B8"
-            android:textSize="13sp"
-            android:paddingBottom="4dp" />
-
-        <EditText
-            android:id="@+id/et_webapp_url"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="https://script.google.com/.../exec"
-            android:inputType="textUri"
-            android:textColor="#F8FAFC"
-            android:textColorHint="#64748B"
-            android:background="@drawable/bg_section"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp"
-            android:textSize="14sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:text="نام کاربری (ایمیل)"
             android:textColor="#94A3B8"
             android:textSize="13sp"

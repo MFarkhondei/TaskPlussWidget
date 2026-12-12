@@ -20,12 +20,11 @@ object WidgetRenderer {
 
     suspend fun fetchAndApply(context: Context, appWidgetIds: IntArray? = null) {
         withContext(Dispatchers.IO) {
-            val baseUrl = Prefs.webappUrl(context)
             val token = Prefs.token(context)
             val selected = Prefs.selectedGroupKey(context)
             val prev = Prefs.loadCache(context)
 
-            if (baseUrl.isBlank() || token.isBlank()) {
+            if (token.isBlank()) {
                 applyData(
                     context,
                     prev.copy(offline = true, updatedAt = "نیاز به ورود"),
@@ -34,7 +33,7 @@ object WidgetRenderer {
                 return@withContext
             }
 
-            val result = ApiClient.fetchAll(baseUrl, token, selected)
+            val result = ApiClient.fetchAll(token, selected)
             if (result.success && result.cache != null) {
                 Prefs.saveCache(context, result.cache)
                 applyData(context, result.cache, appWidgetIds)

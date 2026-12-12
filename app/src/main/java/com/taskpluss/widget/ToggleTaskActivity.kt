@@ -50,10 +50,9 @@ class ToggleTaskActivity : Activity() {
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val baseUrl = Prefs.webappUrl(appCtx)
                 val token = Prefs.token(appCtx)
-                if (baseUrl.isNotBlank() && token.isNotBlank()) {
-                    ApiClient.toggleTaskDone(baseUrl, token, task)
+                if (token.isNotBlank()) {
+                    ApiClient.toggleTaskDone(token, task)
                 }
             } catch (_: Exception) { }
             WidgetUpdateService.start(appCtx)

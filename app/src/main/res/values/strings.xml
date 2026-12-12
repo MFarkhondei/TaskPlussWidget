@@ -9,7 +9,6 @@
     <string name="offline">آفلاین</string>
     <string name="updating">در حال به‌روزرسانی…</string>
     <string name="config_title">تنظیمات تسک پلاس</string>
-    <string name="webapp_url_hint">آدرس Web App (exec)</string>
     <string name="username_hint">نام کاربری (ایمیل)</string>
     <string name="password_hint">رمز عبور</string>
     <string name="token_hint">توکن (اختیاری اگر لاگین کنید)</string>

@@ -185,13 +185,12 @@ class TaskFormActivity : AppCompatActivity() {
                 .setTitle("حذف تسک")
                 .setMessage("آیا از حذف «${existing.title}» مطمئن هستید؟")
                 .setPositiveButton("حذف") { _, _ ->
-                    val baseUrl = Prefs.webappUrl(this)
                     val token = Prefs.token(this)
                     val appCtx = applicationContext
                     val id = existing.id
                     finish()
                     CoroutineScope(Dispatchers.IO).launch {
-                        val result = ApiClient.deleteTask(baseUrl, token, id)
+                        val result = ApiClient.deleteTask(token, id)
                         if (result.success) {
                             val c = Prefs.loadCache(appCtx)
                             val updated = c.copy(tasks = c.tasks.filter { it.id != id })
@@ -210,9 +209,8 @@ class TaskFormActivity : AppCompatActivity() {
                 tvStatus.text = "عنوان را وارد کنید"
                 return@setOnClickListener
             }
-            val baseUrl = Prefs.webappUrl(this)
             val token = Prefs.token(this)
-            if (baseUrl.isBlank() || token.isBlank()) {
+            if (token.isBlank()) {
                 tvStatus.text = "ابتدا از تنظیمات وارد شوید"
                 return@setOnClickListener
             }
@@ -232,7 +230,7 @@ class TaskFormActivity : AppCompatActivity() {
                 val status = selectedStatus
                 val result = if (existing != null) {
                     ApiClient.updateTaskFull(
-                        baseUrl, token,
+                        token,
                         existing.copy(
                             title = title,
                             status = status,
@@ -244,7 +242,7 @@ class TaskFormActivity : AppCompatActivity() {
                     )
                 } else {
                     ApiClient.addTask(
-                        baseUrl, token, title,
+                        token, title,
                         status = status,
                         priority = priority,
                         group = groupKey,

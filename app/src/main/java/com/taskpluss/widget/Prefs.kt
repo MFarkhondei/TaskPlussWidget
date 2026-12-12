@@ -14,11 +14,6 @@ object Prefs {
     private fun sp(ctx: Context): SharedPreferences =
         ctx.applicationContext.getSharedPreferences(NAME, Context.MODE_PRIVATE)
 
-    var Context.webappUrl: String
-        get() = sp(this).getString("webapp_url", "") ?: ""
-        @JvmName("setWebappUrlExt")
-        set(v) { sp(this).edit().putString("webapp_url", v).apply() }
-
     var Context.username: String
         get() = sp(this).getString("username", "") ?: ""
         @JvmName("setUsernameExt")
@@ -64,7 +59,6 @@ object Prefs {
         get() = sp(this).getLong("cache_at", 0L)
         set(v) { sp(this).edit().putLong("cache_at", v).apply() }
 
-    fun webappUrl(ctx: Context) = ctx.webappUrl
     fun token(ctx: Context) = ctx.token
     fun username(ctx: Context) = ctx.username
     fun intervalMin(ctx: Context) = ctx.intervalMin
@@ -73,7 +67,6 @@ object Prefs {
     fun taskFontSp(ctx: Context) = ctx.taskFontSp
     fun persistentNotifEnabled(ctx: Context) = ctx.persistentNotifEnabled
 
-    fun setWebappUrl(ctx: Context, v: String) { ctx.webappUrl = v }
     fun setToken(ctx: Context, v: String) { ctx.token = v }
     fun setUsername(ctx: Context, v: String) { ctx.username = v }
     fun setIntervalMin(ctx: Context, v: Int) { ctx.intervalMin = v }
