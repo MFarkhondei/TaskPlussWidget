@@ -1,5 +1,6 @@
 package com.taskpluss.widget
 
+import android.content.ClipboardManager
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -31,8 +32,23 @@ class AddNoteActivity : AppCompatActivity() {
         val body = findViewById<EditText>(R.id.note_body)
         val group = findViewById<Spinner>(R.id.note_group)
         val save = findViewById<Button>(R.id.save_note)
+        val paste = findViewById<Button>(R.id.paste_note)
         val close = findViewById<Button>(R.id.close_note)
         val status = findViewById<TextView>(R.id.note_status)
+
+        paste.setOnClickListener {
+            val clipboard = getSystemService(ClipboardManager::class.java)
+            val text = clipboard.primaryClip?.getItemAt(0)?.text
+            if (text.isNullOrEmpty()) {
+                Toast.makeText(this, "متنی در حافظهٔ کپی وجود ندارد", Toast.LENGTH_SHORT).show()
+            } else {
+                body.setText(text)
+                body.setSelection(body.length())
+                if (text.length > body.length()) {
+                    Toast.makeText(this, "حداکثر ۲۰۰۰۰ نویسه در متن یادداشت قرار گرفت", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
 
         createdNoteId = savedInstanceState?.getString("createdNoteId")
         val token = Prefs.token(this)
@@ -103,11 +119,11 @@ class AddNoteActivity : AppCompatActivity() {
             }
             val selectedGroupId = options.getOrNull(group.selectedItemPosition)?.first
             val fields = JSONObject()
-                .put("title", title.text.toString().trim().ifBlank { "یادداشت بدون عنوان" })
+                .put("title", title.text.toString().trim())
                 .put("group_id", selectedGroupId ?: JSONObject.NULL)
             val noteBody = body.text.toString()
             saving = true
-            listOf(title, body, group, save, close).forEach { it.isEnabled = false }
+            listOf(title, body, group, save, paste, close).forEach { it.isEnabled = false }
             status.text = "در حال ذخیره یادداشت…"
             scope.launch {
                 try {
@@ -134,7 +150,7 @@ class AddNoteActivity : AppCompatActivity() {
                     }
                 } finally {
                     saving = false
-                    listOf(title, body, group, save, close).forEach { it.isEnabled = true }
+                    listOf(title, body, group, save, paste, close).forEach { it.isEnabled = true }
                 }
             }
         }

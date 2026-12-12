@@ -95,6 +95,17 @@
             android:layout_marginBottom="6dp" />
 
         <Button
+            android:id="@+id/paste_note"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="دریافت از حافظه"
+            android:textColor="#F8FAFC"
+            android:textSize="14sp"
+            android:fontFamily="@font/vazirmatn"
+            android:backgroundTint="#1A2438"
+            android:layout_marginBottom="6dp" />
+
+        <Button
             android:id="@+id/close_note"
             android:layout_width="match_parent"
             android:layout_height="40dp"
